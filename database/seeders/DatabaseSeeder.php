@@ -21,7 +21,8 @@ class DatabaseSeeder extends Seeder
         ]);
         User::factory(10)->create();
         $this->call([
-            LibroSeeder::class
+            LibroSeeder::class,
+            LectorSeeder::class
         ]);
     }
 }

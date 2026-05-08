@@ -2,9 +2,12 @@
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+
 use App\Http\Controllers\LibroController;
 use App\Http\Middleware\JwtMiddleware;
 use App\Http\Controllers\LoginController;
+
+use App\Http\Controllers\LectorController; 
 
 Route::get('/user', function (Request $request) {
     return $request->user();
@@ -13,4 +16,7 @@ Route::get('/user', function (Request $request) {
 Route::middleware(JwtMiddleware::class)->apiResource('libros', LibroController::class);
 
 Route::post('/login', [LoginController::class, 'login']);
+
+// Ruta protegida con token JWT para el recurso lector
+Route::middleware(JwtMiddleware::class)->apiResource('lectores', LectorController::class);
     
